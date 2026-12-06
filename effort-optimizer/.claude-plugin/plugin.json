@@ -1,0 +1,1 @@
+{ "name": "effort-optimizer", "version": "0.1.0", "description": "Picks the reasoning effort of each main-thread request from the prompt, and caps subagents' effort" }

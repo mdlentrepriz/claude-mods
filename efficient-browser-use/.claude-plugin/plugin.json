@@ -1,0 +1,13 @@
+{
+  "name": "efficient-browser-use",
+  "version": "0.1.0",
+  "description": "Steers browser tools toward page text over screenshots and caps screenshots per turn",
+  "userConfig": {
+    "maxScreenshots": {
+      "type": "number",
+      "title": "Screenshots per turn",
+      "description": "Screenshots allowed in one turn before the next is refused with a hint",
+      "default": 4
+    }
+  }
+}
