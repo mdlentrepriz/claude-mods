@@ -42,7 +42,7 @@ VRR de départ : VALEUR 3/5 · RANKING 1/5 · REVENU 0/5
 Équipe : <noms, rôles, modèles>
 Mission 001 proposée : <titre>
 ```
-Après fusion : ligne du projet dans `~/Projets/PROJETS.md`.
+Après fusion : ligne du projet dans `~/Projets/PROJETS.md` (s'il n'existe pas, crée-le d'abord depuis `modeles/PROJETS.md` de la skill `nouveau-projet`, puis ajoute aussi une ligne pour chaque autre projet déjà organisé dans `~/Projets`, comme payrollfiler).
 
 ## 5. Mission 001 : petite et sûre
 - **Stabiliser** : tests et build qui passent (ou minimaux), pour des audits fiables ;
