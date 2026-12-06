@@ -38,6 +38,11 @@
       "name": "savings",
       "source": "./savings",
       "description": "/savings affiche les tokens utilisés et les économies du cache"
+    },
+    {
+      "name": "equipe",
+      "source": "./equipe",
+      "description": "Gun engage Maestro, qui compose et nomme une équipe adaptée à chaque projet"
     }
   ]
 }

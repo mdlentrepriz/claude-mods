@@ -5,6 +5,8 @@ const HARD = /\b(implement|write|refactor|design|architect|debug|fix|review|impl
 
 export function pick(subagentType: string, prompt: string): string | undefined {
   const type = subagentType.toLowerCase()
+  // Agents d'un plugin (equipe:maestro, equipe:membre…) : leur fiche fixe déjà le modèle.
+  if (type.includes(':')) return undefined
   if (['explore', 'web-fetch', 'statusline-setup', 'claude-code-guide'].includes(type)) return 'haiku'
   if (type === 'plan') return undefined
   if (HARD.test(prompt)) return undefined
