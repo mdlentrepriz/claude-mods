@@ -1,6 +1,6 @@
 # claude-mods
 
-Sept mods pour Claude Code qui réduisent la consommation de tokens, et un système de pilotage de projets (Gun, Maestro et leurs équipes).
+Sept mods pour Claude Code qui réduisent la consommation de tokens, et un système de pilotage de projets (Gun, ses agents nommés et Sentinel).
 
 | Mod | Ce qu'il fait |
 |---|---|
@@ -10,7 +10,7 @@ Sept mods pour Claude Code qui réduisent la consommation de tokens, et un syst�
 | cache-clock | Ligne d'état `cache : chaud 3:42`, notification une minute avant l'expiration |
 | handoff | Écrit HANDOFF.md tout seul à 70 % de contexte, et juste avant l'expiration du cache quand tu fais une pause sur une grosse conversation (ou `/handoff` à tout moment) ; ensuite `/clear` puis « Lis @HANDOFF.md et continue » |
 | efficient-browser-use | Texte plutôt que captures d'écran dans le navigateur ; 4 captures max par tour (réglable) |
-| pilotage | Gun pilote sur le Mac, Maestro exécute sur GitHub avec ses équipes nommées ; consignes, rapports, audits, fusion ; boussole Valeur · Ranking · Revenu |
+| pilotage | L’organisation de tous les projets (modèle PayrollFiler) : Gun supervise et audite, agents nommés, missions en Pull Request, Sentinel, boussole Valeur · Ranking · Revenu |
 | savings | `/savings` : tokens, utilisation du cache et économies pour la session, la journée et depuis le début (estimations) |
 
 ## Installation
@@ -41,26 +41,26 @@ Dans l'application de bureau : + à côté de la zone de saisie → Plugins → 
 
 Les réglages (modèle léger, captures par tour) sont dans `/config`. Les coûts affichés sont des estimations, pas ta facture.
 
-## Pilotage des projets
+## Pilotage des projets (modèle PayrollFiler)
 
-**Boussole :** chaque idée, consigne, rapport et audit est jugé sur **Valeur · Ranking · Revenu**.
+**Boussole :** chaque mission est jugée sur **VALEUR · RANKING · REVENU**.
 
-| Qui | Où | Fait quoi |
-|---|---|---|
-| Toi + Gun | Mac, session Local dans `~/projets` | Stratégie, étude de marché, décisions |
-| Gun | Mac + GitHub | Rédige les consignes, audite, fusionne, met à jour le local |
-| Maestro + équipes | Session Cloud sur le dépôt GitHub | Exécute, rend un rapport, ouvre une Pull Request |
+| Qui | Rôle |
+|---|---|
+| Le Directeur | Décide et approuve (dépenses, mises en ligne, publications, fusions) |
+| Gun | Superviseur et auditeur : écrit les missions, les confie aux agents, audite, seul à fusionner |
+| Agents nommés | L'équipe du projet (2 à 5 + Sentinel), chacun avec son rôle, sa limite et son modèle |
+| Sentinel | Sécurité et vie privée, en lecture seule ; un ⛔ bloque la fusion |
 
-### Le circuit
-1. **Projet retenu** : « Gun, crée le projet » → skill `nouveau-projet` (dossier, squelette, dépôt GitHub privé, tests automatiques, tableau de bord).
-2. **Consigne** : « Gun, rédige la consigne 001 » → `pilotage/CONSIGNE-001.md` sur GitHub.
-3. **Exécution** : nouvelle session **Cloud** sur le dépôt → « Maestro, exécute pilotage/CONSIGNE-001.md » → équipe nommée, rapport, Pull Request.
-4. **Audit** : « Gun, audite le rapport 001 » → tests, écarts, risques, critères, impact VRR → compte rendu en 8 lignes.
-5. **Décision** : tu valides → Gun fusionne et met à jour ton dossier local. Ou correction (`CONSIGNE-001b`), ou refus.
-6. **Point** : « Gun, on en est où ? » → tableau de bord `~/projets/PROJETS.md`.
+### Le circuit d'une mission
+Brief dans `missions/` → branche `mission/NNN-sujet` → l'agent exécute → Gun ouvre la Pull Request → Gun et Sentinel relisent → le Directeur approuve → Gun fusionne → journal, décisions, tableau de bord, leçons.
 
-### Projet déjà commencé
-« Gun, reprends ce projet » → skill `reprendre-projet` : mise en sécurité (GitHub, secrets, sortie de Google Drive), état des lieux, fichiers de pilotage remplis avec l'existant, note VRR de départ, puis consigne 001 (stabiliser, réparer ou mesurer). Le code existant n'est pas modifié.
+### Les skills
+- `nouveau-projet` : « Gun, on retient ce projet » → dossier `~/Projets/<nom>`, charte, reprise, équipe nommée, dépôt GitHub privé, tests automatiques, tableau de bord.
+- `reprendre-projet` : « Gun, reprends ce projet » → mise en sécurité (GitHub, secrets, hors Google Drive), état des lieux, organisation ajoutée sans toucher au code, mission 001.
+- `gun-pilotage` : le circuit commun, et « Gun, on en est où ? » depuis `~/Projets/PROJETS.md`.
 
 ### Fichiers de chaque projet
-`CLAUDE.md` · `DECISIONS.md` · `EQUIPE.md` · `docs/strategie/` (fiche VRR) · `pilotage/` (consignes, rapports, audits) · `.claude/skills/maestro/` (pour le Cloud) · `.github/workflows/verification.yml` (tests de chaque PR).
+`README.md` (commencer ici) · `CHARTE.md` · `REPRISE.md` · `CLAUDE.md` · `DECISIONS.md` · `JOURNAL.md` · `LECONS.md` · `TABLEAU_DE_BORD.md` · `missions/` · `docs/etude/SYNTHESE.md` · `.claude/agents/` · `.github/workflows/verification.yml`
+
+Pour reprendre un projet : ouvrir une conversation dans `~/Projets/<nom>` et écrire « Tu es Gun ».

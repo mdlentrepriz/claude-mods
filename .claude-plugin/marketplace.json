@@ -42,7 +42,7 @@
     {
       "name": "pilotage",
       "source": "./pilotage",
-      "description": "Gun pilote, Maestro exécute sur GitHub avec ses équipes, guidés par Valeur · Ranking · Revenu"
+      "description": "L'organisation de tous les projets (modèle PayrollFiler) : Gun, agents nommés, missions en Pull Request, Sentinel, boussole VRR"
     }
   ]
 }

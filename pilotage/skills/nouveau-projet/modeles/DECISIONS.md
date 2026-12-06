@@ -1,6 +1,6 @@
-# Décisions
+# Registre des décisions — <Projet>
 
-Une ligne par décision validée par l'utilisateur. La plus récente en haut.
+> Une décision inscrite ici ne se remet pas en cause sans raison nouvelle. Pour la changer : nouvelle entrée (« remplace D-xx »), avec l'accord du Directeur.
 
-| Date | Décision | Pourquoi | Axe |
-|------|----------|----------|-----|
+| N° | Date | Décision | Raison | Décidé par |
+|---|---|---|---|---|

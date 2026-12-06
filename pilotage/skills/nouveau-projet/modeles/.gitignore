@@ -1,0 +1,17 @@
+# Secrets — ne jamais committer
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+id_*
+# Système
+.DS_Store
+node_modules/
+dist/
+.cache/
+__pycache__/
+.venv/
+# Réglages locaux de Claude Code
+.claude/settings.local.json
