@@ -8,7 +8,7 @@ Sept mods pour Claude Code qui réduisent la consommation de tokens.
 | effort-optimizer | Règle l'effort de réflexion de chaque requête : low / medium / high selon le message ; les sous-agents ne dépassent pas high |
 | subagent-model-selector | Sous-agents sans modèle précisé : haiku pour Explore et web-fetch, sonnet pour la recherche et la lecture |
 | cache-clock | Ligne d'état `cache : chaud 3:42`, notification une minute avant l'expiration |
-| handoff | `/handoff` écrit HANDOFF.md ; ensuite `/clear` puis « Lis @HANDOFF.md et continue » |
+| handoff | À 70 % de contexte, écrit HANDOFF.md tout seul (ou `/handoff` à tout moment) ; ensuite `/clear` puis « Lis @HANDOFF.md et continue » |
 | efficient-browser-use | Texte plutôt que captures d'écran dans le navigateur ; 4 captures max par tour (réglable) |
 | savings | `/savings` : tokens, utilisation du cache et économies pour la session, la journée et depuis le début (estimations) |
 
@@ -34,7 +34,7 @@ Dans l'application de bureau : + à côté de la zone de saisie → Plugins → 
 
 1. Travaille normalement : les mods agissent seuls.
 2. Surveille la ligne d'état (`route :`, `effort :`, `cache :`).
-3. Sur une longue tâche : `/handoff`, puis `/clear`.
+3. Sur une longue tâche : à la notification « HANDOFF.md est prêt », tape `/clear` puis « Lis @HANDOFF.md et continue ».
 4. Le soir : `/savings`.
 
 Les réglages (modèle léger, captures par tour) sont dans `/config`. Les coûts affichés sont des estimations, pas ta facture.
