@@ -59,5 +59,8 @@ Les réglages (modèle léger, captures par tour) sont dans `/config`. Les coût
 5. **Décision** : tu valides → Gun fusionne et met à jour ton dossier local. Ou correction (`CONSIGNE-001b`), ou refus.
 6. **Point** : « Gun, on en est où ? » → tableau de bord `~/projets/PROJETS.md`.
 
+### Projet déjà commencé
+« Gun, reprends ce projet » → skill `reprendre-projet` : mise en sécurité (GitHub, secrets, sortie de Google Drive), état des lieux, fichiers de pilotage remplis avec l'existant, note VRR de départ, puis consigne 001 (stabiliser, réparer ou mesurer). Le code existant n'est pas modifié.
+
 ### Fichiers de chaque projet
 `CLAUDE.md` · `DECISIONS.md` · `EQUIPE.md` · `docs/strategie/` (fiche VRR) · `pilotage/` (consignes, rapports, audits) · `.claude/skills/maestro/` (pour le Cloud) · `.github/workflows/verification.yml` (tests de chaque PR).
