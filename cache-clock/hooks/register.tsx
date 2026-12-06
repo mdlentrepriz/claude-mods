@@ -13,13 +13,13 @@ async function tick($: EngineInterface) {
   if (cache === undefined) return $.ui.status(undefined)
   if (!cache.isWarm || cache.expiresAt === undefined || cache.expiresAt <= now) {
     warned = false
-    return $.ui.status('cache: cold')
+    return $.ui.status('cache : froid')
   }
   const left = cache.expiresAt - now
-  $.ui.status(`cache: warm ${fmt(left)} (${cache.ttl})`)
+  $.ui.status(`cache : chaud ${fmt(left)} (${cache.ttl})`)
   if (left < 60_000 && !warned) {
     warned = true
-    $.ui.toast('Prompt cache expires in under a minute: send your next message now to keep it.')
+    $.ui.toast('Le cache expire dans moins d’une minute : envoie ton prochain message maintenant pour le garder.')
   }
 }
 

@@ -1,20 +1,20 @@
 # claude-mods
 
-Seven Claude Code mods to spend fewer tokens.
+Sept mods pour Claude Code qui réduisent la consommation de tokens.
 
-| Mod | What it does |
+| Mod | Ce qu'il fait |
 |---|---|
-| input-router | Sends trivial prompts ("ok", "merci", short questions) to a lighter model (`sonnet` by default), only when the prompt cache is cold |
-| effort-optimizer | Sets reasoning effort per request: low / medium / high from the prompt; caps subagents at high |
-| subagent-model-selector | Subagents without a model: haiku for Explore/web-fetch, sonnet for search and reading |
-| cache-clock | Status line `cache: warm 3:42`, toast one minute before expiry |
-| handoff | `/handoff` writes HANDOFF.md; then `/clear` and "Read @HANDOFF.md and continue" |
-| efficient-browser-use | Text over screenshots in browser tools; at most 4 screenshots per turn (configurable) |
-| savings | `/savings`: tokens, cache hit and savings for the session, today and all time (estimates) |
+| input-router | Envoie les messages simples (« ok », « merci », questions courtes) à un modèle plus léger (`sonnet` par défaut), seulement quand le cache est froid |
+| effort-optimizer | Règle l'effort de réflexion de chaque requête : low / medium / high selon le message ; les sous-agents ne dépassent pas high |
+| subagent-model-selector | Sous-agents sans modèle précisé : haiku pour Explore et web-fetch, sonnet pour la recherche et la lecture |
+| cache-clock | Ligne d'état `cache : chaud 3:42`, notification une minute avant l'expiration |
+| handoff | `/handoff` écrit HANDOFF.md ; ensuite `/clear` puis « Lis @HANDOFF.md et continue » |
+| efficient-browser-use | Texte plutôt que captures d'écran dans le navigateur ; 4 captures max par tour (réglable) |
+| savings | `/savings` : tokens, utilisation du cache et économies pour la session, la journée et depuis le début (estimations) |
 
-## Install
+## Installation
 
-At the prompt of a terminal Claude Code session:
+Dans Claude Code, en terminal :
 
 ```
 /plugin install effort-optimizer --marketplace mdlentrepriz/claude-mods
@@ -26,8 +26,15 @@ At the prompt of a terminal Claude Code session:
 /plugin install savings --marketplace mdlentrepriz/claude-mods
 ```
 
-Answer `y` to add the marketplace, then pick the user scope. From a shell: `claude plugin install <mod> --marketplace mdlentrepriz/claude-mods`.
+Réponds `y` pour ajouter la marketplace, puis choisis la portée « user ». Depuis un shell : `claude plugin install <mod> --marketplace mdlentrepriz/claude-mods`.
 
-In the desktop app: + next to the prompt box → Plugins → Add marketplace `mdlentrepriz/claude-mods` → Add plugin.
+Dans l'application de bureau : + à côté de la zone de saisie → Plugins → Add marketplace `mdlentrepriz/claude-mods` → Add plugin.
 
-Options (light model, screenshots per turn) are in `/config`. Cost figures are client-side estimates, not your bill.
+## Au quotidien
+
+1. Travaille normalement : les mods agissent seuls.
+2. Surveille la ligne d'état (`route :`, `effort :`, `cache :`).
+3. Sur une longue tâche : `/handoff`, puis `/clear`.
+4. Le soir : `/savings`.
+
+Les réglages (modèle léger, captures par tour) sont dans `/config`. Les coûts affichés sont des estimations, pas ta facture.

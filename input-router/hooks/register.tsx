@@ -22,7 +22,7 @@ export const register: Register = (on, options) => {
   on('prompt.submit', ($, e, next) => {
     if (e.command === undefined && e.isMeta === undefined) {
       route = classify(e.text)
-      $.ui.status(`route: ${route}`)
+      $.ui.status(`route : ${({light:'léger',standard:'standard',deep:'profond'} as const)[route]}`)
     }
     return next(e)
   })

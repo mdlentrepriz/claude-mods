@@ -39,10 +39,10 @@ function report(label: string, t: Totals): string {
     .map(([m, n]) => `${m} ${k(n)}`)
     .join(', ')
   return [
-    `${label}: ${t.turns} turns`,
-    `  input ${k(t.input)} · output ${k(t.output)} · cache read ${k(t.cacheRead)} · cache write ${k(t.cacheWrite)}`,
-    `  cache hit ${hit}% → about ${k(saved)} input tokens not paid at full price`,
-    `  tokens by model: ${models || 'none yet'}`,
+    `${label} : ${t.turns} tours`,
+    `  entrée ${k(t.input)} · sortie ${k(t.output)} · lu du cache ${k(t.cacheRead)} · écrit en cache ${k(t.cacheWrite)}`,
+    `  cache utilisé ${hit} % → environ ${k(saved)} tokens d’entrée non payés plein tarif`,
+    `  tokens par modèle : ${models || 'aucun pour l’instant'}`,
   ].join('\n')
 }
 
@@ -50,7 +50,7 @@ export const register: Register = on => {
   let session = empty()
 
   on('session.start', async ($, e, next) => {
-    await $.command.register({ name: 'savings', description: 'Show token use and prompt-cache savings' })
+    await $.command.register({ name: 'savings', description: 'Affiche les tokens utilisés et les économies du cache' })
     return next(e)
   })
 
@@ -71,10 +71,10 @@ export const register: Register = on => {
     const cost = (await $.session.usage()).cost
     return {
       text: [
-        report('This session', session),
-        cost ? `  estimated cost: $${cost.usd.toFixed(2)} (client-side estimate, not your bill)` : '',
-        report(`Today (${day})`, asTotals(await $.store.get(`day:${day}`))),
-        report('All time', asTotals(await $.store.get('all'))),
+        report('Cette session', session),
+        cost ? `  coût estimé : $${cost.usd.toFixed(2)} (estimation locale, pas ta facture)` : '',
+        report(`Aujourd’hui (${day})`, asTotals(await $.store.get(`day:${day}`))),
+        report('Depuis le début', asTotals(await $.store.get('all'))),
       ]
         .filter(Boolean)
         .join('\n\n'),

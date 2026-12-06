@@ -1,12 +1,12 @@
 {
   "name": "input-router",
   "version": "0.1.0",
-  "description": "Routes trivial prompts to a lighter model when doing so costs no warm prompt cache",
+  "description": "Envoie les messages simples à un modèle plus léger quand le cache est froid",
   "userConfig": {
     "lightModel": {
       "type": "string",
-      "title": "Light model",
-      "description": "Model used for trivial prompts (alias or full id)",
+      "title": "Modèle léger",
+      "description": "Modèle utilisé pour les messages simples (alias ou identifiant complet)",
       "default": "sonnet"
     }
   }

@@ -1,12 +1,12 @@
 {
   "name": "efficient-browser-use",
   "version": "0.1.0",
-  "description": "Steers browser tools toward page text over screenshots and caps screenshots per turn",
+  "description": "Privilégie le texte des pages aux captures d’écran et limite les captures par tour",
   "userConfig": {
     "maxScreenshots": {
       "type": "number",
-      "title": "Screenshots per turn",
-      "description": "Screenshots allowed in one turn before the next is refused with a hint",
+      "title": "Captures par tour",
+      "description": "Captures autorisées par tour avant que la suivante soit refusée",
       "default": 4
     }
   }

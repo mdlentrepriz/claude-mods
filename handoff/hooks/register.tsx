@@ -7,7 +7,7 @@ const PROMPT = `You have no tools. Answer straight away. Write a handoff note so
 ## Decisions and constraints
 ## Next steps (numbered, the very next one first)
 ## Open questions
-Be concrete: paths, commands, names. No pleasantries.`
+Be concrete: paths, commands, names. No pleasantries. Write the note in French, keeping these section headings translated: Objectif, Fait jusqu’ici, État actuel, Décisions et contraintes, Prochaines étapes, Questions ouvertes.`
 
 export const register: Register = on => {
   let suggested = false
@@ -15,7 +15,7 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'handoff',
-      description: 'Write HANDOFF.md summarising this session, to continue in a fresh one',
+      description: 'Écrit HANDOFF.md, le résumé de la session, pour continuer dans une nouvelle',
     })
     return next(e)
   })
@@ -23,11 +23,11 @@ export const register: Register = on => {
   on('command.run', { command: 'handoff' }, async ($, e) => {
     const extra = e.args.trim()
     const r = await $.model.fork({ prompt: extra ? `${PROMPT}\n\nAlso: ${extra}` : PROMPT })
-    if (!r.isAnswered) return { text: `Handoff failed (${r.reason}).` }
+    if (!r.isAnswered) return { text: `Le handoff a échoué (${r.reason}).` }
     const path = `${await $.session.cwd()}/HANDOFF.md`
     await $.fs.write(path, `${r.text.trim()}\n`)
     return {
-      text: `Wrote ${path}.\nNext: run /clear (or open a new session) and type: "Read @HANDOFF.md and continue from Next steps."`,
+      text: `${path} écrit.\nEnsuite : lance /clear (ou ouvre une nouvelle session) et tape : « Lis @HANDOFF.md et continue à partir des Prochaines étapes. »`,
     }
   })
 
@@ -37,7 +37,7 @@ export const register: Register = on => {
     const percent = (await $.session.usage()).context.percent ?? 0
     if (percent >= 70) {
       suggested = true
-      $.ui.toast(`Context ${Math.round(percent)}% full: /handoff then /clear keeps the next turns cheap.`)
+      $.ui.toast(`Contexte plein à ${Math.round(percent)} % : /handoff puis /clear garde les prochains tours économiques.`)
     }
     return r
   })

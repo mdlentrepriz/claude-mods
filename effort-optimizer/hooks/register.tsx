@@ -22,7 +22,7 @@ export const register: Register = on => {
   on('prompt.submit', ($, e, next) => {
     if (e.command === undefined && e.isMeta === undefined) {
       level = levelFor(e.text)
-      $.ui.status(`effort: ${level}`)
+      $.ui.status(`effort : ${level}`)
     }
     return next(e)
   })

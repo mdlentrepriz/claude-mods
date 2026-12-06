@@ -29,7 +29,7 @@ export const register: Register = (on, options) => {
     if (!BROWSER.test(e.tool) || !SCREENSHOT.test(e.tool)) return next(e)
     shots += 1
     if (shots > max) {
-      return { deny: `efficient-browser-use: ${max} screenshots already this turn. Read the page as text instead, or ask the person to raise the limit.` }
+      return { deny: `efficient-browser-use : déjà ${max} captures d’écran ce tour-ci. Lis la page en texte, ou demande à la personne d’augmenter la limite.` }
     }
     return next(e)
   })
