@@ -27,6 +27,7 @@ Chaque idée, consigne, rapport et audit dit quel axe il sert et comment on le m
 | `pilotage/RAPPORT-xxx.md` | Maestro | Ce qui a été fait |
 | `pilotage/AUDIT-xxx.md` | Gun | Le verdict de Gun |
 | `EQUIPE.md` | Maestro | Les équipes et leurs noms |
+| `LECONS.md` | Gun | 20 leçons au plus, tirées des audits, que Maestro relit à chaque consigne |
 
 Et `~/projets/PROJETS.md` : le tableau de bord de tous les projets (modèle dans la skill `nouveau-projet`).
 
@@ -47,6 +48,11 @@ Un axe à 2 ou moins : dis-le clairement et propose comment le relever. Si l'uti
   > Maestro, exécute pilotage/CONSIGNE-004.md
 
 ## 3. Auditer (« audite le rapport 004 »)
+**Profondeur selon le risque**, décidée avant de commencer :
+- **Légère** (textes, contenu, style) : tests, rapport, critères. Pas de lecture du code.
+- **Standard** (fonctionnalité) : tout le parcours ci-dessous, code ciblé.
+- **Profonde** (paiement, données personnelles, sécurité, architecture) : tout le parcours, et lecture complète des fichiers à risque.
+
 Dans cet ordre, en t'arrêtant dès qu'il y a un problème bloquant :
 1. `git fetch`, puis trouve la Pull Request de la consigne (`gh pr list`).
 2. **Tests automatiques** : `gh pr checks <n°>`. S'ils échouent, ne lis pas le code : renvoie à Maestro avec l'erreur.
@@ -66,6 +72,9 @@ Verdict : à corriger (petite reprise)
 Décision : je demande la correction à Maestro, ou on fusionne tel quel ?
 ```
 
+## 3 bis. Apprendre de chaque audit
+Si l'audit trouve une erreur qui pourrait se reproduire (oubli, mauvaise habitude, critère mal compris), ajoute **une ligne** à `LECONS.md` : la règle, pas l'histoire (« Chaque page de service a un bouton de devis visible sans défiler »). Au-delà de 20 lignes, fusionne ou retire les moins utiles. Si l'erreur vient d'une consigne floue, c'est **ta** leçon : précise ton modèle de consigne.
+
 ## 4. Après la décision
 - **Corriger** : écris `CONSIGNE-004b.md` (seulement ce qui manque) ; l'utilisateur la donne à Maestro dans la même session Cloud ou une nouvelle.
 - **Refuser** : ferme la PR avec la raison, note-la dans `DECISIONS.md`.
@@ -82,8 +91,14 @@ Décision : je demande la correction à Maestro, ou on fusionne tel quel ?
 ## 6. Faire le point (« on en est où ? »)
 Lis `~/projets/PROJETS.md` (pas les projets eux-mêmes), et réponds en une ligne par projet : statut, axe en cours, prochaine décision.
 
+## Indicateurs (dans `PROJETS.md`, colonne par projet)
+- **Validées du premier coup** : part des consignes fusionnées sans correction. Objectif : 80 % ou plus. En dessous, tes consignes sont trop floues ou trop grosses.
+- **Corrections par consigne** : objectif 0 ou 1. Plus de 2, découpe davantage.
+
 ## Règles d'économie
 - Ta conversation reste légère : stratégie, rapports, décisions. Pas de code lu en entier.
 - Une conversation par projet pour le pilotage ; `~/projets` pour la vue d'ensemble.
 - Quand ta conversation devient longue : `/handoff`, puis `/clear`.
+- N'audite jamais deux fois la même chose : si les tests passent, ne relis pas ce qu'ils couvrent.
+- Les consignes citent des chemins et des sections, jamais de longs textes recopiés.
 - Budget par défaut des consignes : équipe de 3 au plus, Sonnet ; Haiku pour la recherche ; Opus seulement pour une architecture ou un bug difficile.

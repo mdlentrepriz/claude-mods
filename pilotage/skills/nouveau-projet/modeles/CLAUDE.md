@@ -8,7 +8,7 @@ Valeur · Ranking · Revenu. Fiche : `docs/strategie/fiche-vrr.md`.
 ## Pilotage
 - Gun (superviseur, sur le Mac) écrit `pilotage/CONSIGNE-xxx.md` et audite.
 - Maestro (session Cloud) exécute avec son équipe (`EQUIPE.md`), rend `pilotage/RAPPORT-xxx.md` et ouvre une Pull Request. Il ne fusionne jamais.
-- Décisions validées : `DECISIONS.md`.
+- Décisions validées : `DECISIONS.md`. Leçons à appliquer : `LECONS.md`.
 
 ## Technique
 - Type : <site / application / …>

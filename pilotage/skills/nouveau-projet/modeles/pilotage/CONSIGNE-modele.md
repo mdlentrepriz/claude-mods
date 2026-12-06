@@ -1,6 +1,7 @@
 # Consigne <xxx> — <titre court>
 
 **Axe :** <Valeur | Ranking | Revenu> (+ <axe secondaire>)
+**Audit :** <légère | standard | profonde>
 **Pourquoi :** <1 à 2 lignes, lien avec la stratégie>
 
 ## Livrables

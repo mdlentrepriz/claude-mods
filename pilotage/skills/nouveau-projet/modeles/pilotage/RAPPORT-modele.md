@@ -13,6 +13,9 @@
 ## Impact Valeur · Ranking · Revenu
 <Ce que ce travail fait avancer, concrètement.>
 
+## Coût
+Équipe : <n> membres · Modèles : <…> · Relances : <n>
+
 ## Écarts à la consigne
 <Ce qui n'a pas été fait comme demandé, et pourquoi. « Aucun » sinon.>
 

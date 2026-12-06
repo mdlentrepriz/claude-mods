@@ -12,7 +12,7 @@ Nom court du projet (minuscules et tirets, par exemple `site-plombier`), une phr
 
 ## 2. Créer
 1. `mkdir -p ~/projets/<nom>` ; s'il existe déjà, ne l'écrase pas : ajoute seulement les fichiers manquants.
-2. Copie le contenu de `modeles/` dans le projet, sauf `PROJETS.md`, en gardant l'arborescence : `.claude/`, `.github/`, `docs/`, `pilotage/`, et les fichiers de la racine.
+2. Copie le contenu de `modeles/` dans le projet (y compris `LECONS.md`), sauf `PROJETS.md`, en gardant l'arborescence : `.claude/`, `.github/`, `docs/`, `pilotage/`, et les fichiers de la racine.
 3. Copie la skill `maestro` (le dossier `../maestro/` à côté de ce fichier) dans `.claude/skills/maestro/` du projet : Maestro la trouvera ainsi en session Cloud.
 4. Remplis `CLAUDE.md` avec ce que tu sais déjà, en 40 lignes au plus.
 5. Range l'étude de marché et la fiche VRR dans `docs/strategie/`, et la décision de lancer le projet dans `DECISIONS.md`.
