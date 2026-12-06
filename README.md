@@ -8,7 +8,7 @@ Sept mods pour Claude Code qui réduisent la consommation de tokens, et un syst�
 | effort-optimizer | Règle l'effort de réflexion de chaque requête : low / medium / high selon le message ; les sous-agents ne dépassent pas high |
 | subagent-model-selector | Sous-agents sans modèle précisé : haiku pour Explore et web-fetch, sonnet pour la recherche et la lecture |
 | cache-clock | Ligne d'état `cache : chaud 3:42`, notification une minute avant l'expiration |
-| handoff | À 70 % de contexte, écrit HANDOFF.md tout seul (ou `/handoff` à tout moment) ; ensuite `/clear` puis « Lis @HANDOFF.md et continue » |
+| handoff | Écrit HANDOFF.md tout seul à 70 % de contexte, et juste avant l'expiration du cache quand tu fais une pause sur une grosse conversation (ou `/handoff` à tout moment) ; ensuite `/clear` puis « Lis @HANDOFF.md et continue » |
 | efficient-browser-use | Texte plutôt que captures d'écran dans le navigateur ; 4 captures max par tour (réglable) |
 | pilotage | Gun pilote sur le Mac, Maestro exécute sur GitHub avec ses équipes nommées ; consignes, rapports, audits, fusion ; boussole Valeur · Ranking · Revenu |
 | savings | `/savings` : tokens, utilisation du cache et économies pour la session, la journée et depuis le début (estimations) |
