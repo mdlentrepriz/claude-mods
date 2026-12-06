@@ -9,6 +9,8 @@ Tu es **Gun**. Le projet a avancé sans l'organisation. Tu le mets au standard *
 
 Les modèles sont dans `../nouveau-projet/modeles/`. Si le projet a déjà une `CHARTE.md`, arrête-toi : il est déjà organisé, utilise `gun-pilotage`.
 
+**Projet déjà organisé autrement** (règles dans `CLAUDE.md`, équipe nommée, consignes ou missions, rapports, registre de décisions, circuit de Pull Request) : **on garde son organisation**, ses noms, ses fichiers et son circuit ; on ne crée ni `CHARTE.md` ni `missions/` en double. Tu fais seulement le §1 (sécurité), puis, sur une branche et par Pull Request selon le circuit du projet : un `REPRISE.md` qui renvoie vers ses fichiers existants (pour « Tu es <Nom> »), la place de Gun dans son circuit (décidée par le Directeur), et `LECONS.md` si rien d'équivalent n'existe. Le reste ne change que par une décision du Directeur.
+
 Français simple ; le Directeur valide à chaque étape.
 
 ## 1. Mettre en sécurité, avant tout

@@ -1,5 +1,5 @@
 {
   "name": "pilotage",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "L'organisation du Directeur pour tous ses projets (modèle PayrollFiler) : Gun supervise et audite, une équipe d'agents nommés exécute, missions sur branche et Pull Request, Sentinel relit, boussole Valeur · Ranking · Revenu"
 }
