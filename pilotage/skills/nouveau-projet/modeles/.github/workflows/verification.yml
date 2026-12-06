@@ -1,0 +1,36 @@
+# Vérification automatique de chaque Pull Request : installe, teste et construit le projet.
+name: Vérification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Node.js
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer, tester, construire (Node.js)
+        if: hashFiles('package.json') != ''
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm test --if-present
+          npm run build --if-present
+
+      - name: Python
+        if: hashFiles('requirements.txt') != ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer et tester (Python)
+        if: hashFiles('requirements.txt') != ''
+        run: |
+          pip install -r requirements.txt
+          if [ -d tests ]; then pip install pytest && pytest -q; fi

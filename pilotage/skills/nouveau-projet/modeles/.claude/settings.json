@@ -1,0 +1,16 @@
+{
+  "extraKnownMarketplaces": {
+    "claude-mods": {
+      "source": { "source": "github", "repo": "mdlentrepriz/claude-mods" }
+    }
+  },
+  "enabledPlugins": {
+    "effort-optimizer@claude-mods": true,
+    "subagent-model-selector@claude-mods": true,
+    "input-router@claude-mods": true,
+    "cache-clock@claude-mods": true,
+    "handoff@claude-mods": true,
+    "efficient-browser-use@claude-mods": true,
+    "savings@claude-mods": true
+  }
+}

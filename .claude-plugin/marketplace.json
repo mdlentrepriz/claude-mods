@@ -40,9 +40,9 @@
       "description": "/savings affiche les tokens utilisés et les économies du cache"
     },
     {
-      "name": "equipe",
-      "source": "./equipe",
-      "description": "Gun engage Maestro, qui compose et nomme une équipe adaptée à chaque projet"
+      "name": "pilotage",
+      "source": "./pilotage",
+      "description": "Gun pilote, Maestro exécute sur GitHub avec ses équipes, guidés par Valeur · Ranking · Revenu"
     }
   ]
 }

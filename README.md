@@ -1,6 +1,6 @@
 # claude-mods
 
-Sept mods pour Claude Code qui réduisent la consommation de tokens, et une équipe (Gun, Maestro et les membres) pour les projets.
+Sept mods pour Claude Code qui réduisent la consommation de tokens, et un système de pilotage de projets (Gun, Maestro et leurs équipes).
 
 | Mod | Ce qu'il fait |
 |---|---|
@@ -10,7 +10,7 @@ Sept mods pour Claude Code qui réduisent la consommation de tokens, et une équ
 | cache-clock | Ligne d'état `cache : chaud 3:42`, notification une minute avant l'expiration |
 | handoff | À 70 % de contexte, écrit HANDOFF.md tout seul (ou `/handoff` à tout moment) ; ensuite `/clear` puis « Lis @HANDOFF.md et continue » |
 | efficient-browser-use | Texte plutôt que captures d'écran dans le navigateur ; 4 captures max par tour (réglable) |
-| equipe | Gun (superviseur) engage Maestro, qui compose et nomme l'équipe du projet, choisit le modèle de chaque membre et écrit EQUIPE.md et PLAN.md |
+| pilotage | Gun pilote sur le Mac, Maestro exécute sur GitHub avec ses équipes nommées ; consignes, rapports, audits, fusion ; boussole Valeur · Ranking · Revenu |
 | savings | `/savings` : tokens, utilisation du cache et économies pour la session, la journée et depuis le début (estimations) |
 
 ## Installation
@@ -25,7 +25,7 @@ Dans Claude Code, en terminal :
 /plugin install handoff --marketplace mdlentrepriz/claude-mods
 /plugin install efficient-browser-use --marketplace mdlentrepriz/claude-mods
 /plugin install savings --marketplace mdlentrepriz/claude-mods
-/plugin install equipe --marketplace mdlentrepriz/claude-mods
+/plugin install pilotage --marketplace mdlentrepriz/claude-mods
 ```
 
 Réponds `y` pour ajouter la marketplace, puis choisis la portée « user ». Depuis un shell : `claude plugin install <mod> --marketplace mdlentrepriz/claude-mods`.
@@ -41,12 +41,23 @@ Dans l'application de bureau : + à côté de la zone de saisie → Plugins → 
 
 Les réglages (modèle léger, captures par tour) sont dans `/config`. Les coûts affichés sont des estimations, pas ta facture.
 
-## Travailler en équipe
+## Pilotage des projets
 
-1. Dis à Gun : « Engage Maestro pour <la mission> ».
-2. Maestro compose l'équipe : il choisit le nombre de membres, invente leurs noms, leur donne un rôle, un modèle et une mission. Il écrit `EQUIPE.md` et `PLAN.md` dans le projet.
-3. Gun te montre l'équipe : tu valides (ou tu changes).
-4. Gun lance les membres, vérifie leur travail et te fait un compte rendu.
-5. Plus tard : « Demande à <prénom> de … » : Gun relit `EQUIPE.md` et relance ce membre, sans repasser par Maestro.
+**Boussole :** chaque idée, consigne, rapport et audit est jugé sur **Valeur · Ranking · Revenu**.
 
-Pour une petite tâche, Gun la fait seul : une équipe coûte plusieurs fois plus cher.
+| Qui | Où | Fait quoi |
+|---|---|---|
+| Toi + Gun | Mac, session Local dans `~/projets` | Stratégie, étude de marché, décisions |
+| Gun | Mac + GitHub | Rédige les consignes, audite, fusionne, met à jour le local |
+| Maestro + équipes | Session Cloud sur le dépôt GitHub | Exécute, rend un rapport, ouvre une Pull Request |
+
+### Le circuit
+1. **Projet retenu** : « Gun, crée le projet » → skill `nouveau-projet` (dossier, squelette, dépôt GitHub privé, tests automatiques, tableau de bord).
+2. **Consigne** : « Gun, rédige la consigne 001 » → `pilotage/CONSIGNE-001.md` sur GitHub.
+3. **Exécution** : nouvelle session **Cloud** sur le dépôt → « Maestro, exécute pilotage/CONSIGNE-001.md » → équipe nommée, rapport, Pull Request.
+4. **Audit** : « Gun, audite le rapport 001 » → tests, écarts, risques, critères, impact VRR → compte rendu en 8 lignes.
+5. **Décision** : tu valides → Gun fusionne et met à jour ton dossier local. Ou correction (`CONSIGNE-001b`), ou refus.
+6. **Point** : « Gun, on en est où ? » → tableau de bord `~/projets/PROJETS.md`.
+
+### Fichiers de chaque projet
+`CLAUDE.md` · `DECISIONS.md` · `EQUIPE.md` · `docs/strategie/` (fiche VRR) · `pilotage/` (consignes, rapports, audits) · `.claude/skills/maestro/` (pour le Cloud) · `.github/workflows/verification.yml` (tests de chaque PR).
